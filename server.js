@@ -24,6 +24,12 @@ const compression = require("compression");
 
 const app = express();
 
+// Behind Vercel's proxy the real client IP is in X-Forwarded-For; trusting the
+// first hop lets the rate limiters key on the client instead of the proxy.
+if (process.env.VERCEL) {
+  app.set("trust proxy", 1);
+}
+
 // =========================================================
 // CORS
 // =========================================================
